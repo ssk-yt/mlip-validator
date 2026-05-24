@@ -1,0 +1,31 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Cached structures / computed results / generated reports (keep dirs via .gitkeep)
+data/structures/*
+data/results/*
+data/reports/*
+!data/**/.gitkeep
+
+# Editor / OS
+.DS_Store
+.ipynb_checkpoints/
+
+# Local MCP config — holds MP_API_KEY. Commit .mcp.json.example instead.
+.mcp.json
+
+# Per-user Claude Code settings (commit .claude/settings.json only)
+.claude/settings.local.json
+
+# Design spec & dev guide — kept local, not published
+mlip_validation_agent_v2.md
+Readme-ja.pdf
+CLAUDE.md

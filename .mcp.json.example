@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mlip-validator": {
+      "command": "uv",
+      "args": ["run", "python", "-m", "mlip_validator.mcp_server"],
+      "env": {
+        "MP_API_KEY": "your-materials-project-api-key"
+      }
+    }
+  }
+}

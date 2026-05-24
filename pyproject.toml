@@ -1,0 +1,38 @@
+[project]
+name = "mlip-validator"
+version = "0.1.0"
+description = "Agentic MLIP (Machine Learning Interatomic Potential) validation system"
+authors = [
+    { name = "sskyt", email = "gausslaw926@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "ase>=3.28.0",
+    "mace-torch>=0.3.16",
+    "mcp[cli]>=1.27.1",
+    "mp-api>=0.45.13",
+    "pydantic>=2.13.4",
+    "pymatgen>=2025.10.7",
+    "rich>=15.0.0",
+]
+
+# 補助 CLI (mlip_validator.cli:cli) は [Phase 1+]。Phase 0 では MCP サーバのみ。
+
+[build-system]
+requires = ["uv_build>=0.11.3,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: tests that load MACE / download models (offline-unfriendly)",
+]
+# Slow (MACE) tests are opt-in: run them with `pytest -m slow`.
+addopts = "-m 'not slow'"
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "ipython>=8.39.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+]
